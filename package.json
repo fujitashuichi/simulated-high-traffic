@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "pnpm --filter ./apps/*/ dev",
+    "dev": "pnpm -F ./apps/*/ dev",
+    "dev:frontend": "pnpm -F ./apps/frontend/ dev",
+    "dev:backend": "pnpm -F ./apps/backend/ dev",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
