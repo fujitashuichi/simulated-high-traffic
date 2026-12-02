@@ -16,3 +16,8 @@ pnpm install -D typescript @types/node @types/express tsx
 pnpm approve-builds # esbuildでビルド
 pnpm tsc --init
 ```
+
+```sh
+pnpm install -D prisma 
+# DB選定やスキーマ定義は後から考えていきます
+```
