@@ -1,10 +1,5 @@
 # .env
 
-```planetext
-DATABASE_URL="prisma+postgres://..."
-```
-
-`DATABASE_URL`はprismaが用意してくれます。
 prisma7では、`prisma.config.ts`の方でdatasourceを設定します。
 
 ```ts
