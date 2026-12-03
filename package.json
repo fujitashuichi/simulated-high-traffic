@@ -20,8 +20,5 @@
     }
   },
   "packageManager": "pnpm@12.25.1",
-  "type": "module",
-  "dependencies": {
-    "dotenv": "^18.0.10"
-  }
+  "type": "module"
 }

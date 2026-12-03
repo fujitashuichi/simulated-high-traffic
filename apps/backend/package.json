@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "pnpm tsx watch ./src/index.ts",
+    "migrate:dev": "pnpm prisma migrate dev --config=prisma/prisma.config.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
     "postinstall": "prisma skills sync || exit 0"
   },

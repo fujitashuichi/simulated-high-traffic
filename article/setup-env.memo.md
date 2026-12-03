@@ -30,6 +30,11 @@ DBスキーマはAIに投げ、後から手を入れていきます。
 // ※ Before（ボトルネック再現）用にあえてインデックスや一意制約を絞った状態から始め、
 //    対策フェーズで @@index / @@unique を追加して比較する想定です。
 
+datasource db {
+  provider = "postgresql"
+}
+
+
 model Item {
   id        Int           @id @default(autoincrement())
   title     String
