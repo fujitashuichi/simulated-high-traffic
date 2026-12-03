@@ -19,6 +19,7 @@ pnpm tsc --init
 
 ```sh
 pnpm install -D prisma
+pnpm install -D @prisma/prisma7@7
 ```
 
 DBスキーマはAIに投げ、後から手を入れていきます。

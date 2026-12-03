@@ -1,12 +1,12 @@
 services:
   db:
-    image: postgres:latest
+    image: postgres:19
     environment:
       POSTGRES_DB: test_db
       POSTGRES_USER: test_user
       POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql
     restart: unless-stopped
 
   loadtest:

@@ -45,11 +45,17 @@ export function runSample() {
 
 ## DB環境
 
-`postgres`イメージを使用します。
+`postgres:19`イメージを使用します。
 
 ```sh
 # runコマンド
 docker run --name some-postgres -e POSTGRES_PASSWORD=mysecretpassword -d postgres
+```
+
+### prismaの設定
+
+```sh
+pnpm prisma7 init --datasource-provider postgresql
 ```
 
 ## compose.yaml
@@ -63,7 +69,7 @@ services:
       POSTGRES_USER: test_user
       POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql
     restart: unless-stopped
 
   loadtest:
