@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "pnpm tsx watch ./src/index.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "migrate:dev": "pnpm prisma migrate dev --config=prisma/prisma.config.ts",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "postinstall": "prisma skills sync || exit 0"
   },
   "keywords": [],
   "author": "",
@@ -23,9 +25,10 @@
     "express": "^5.3.0"
   },
   "devDependencies": {
+    "@prisma/prisma7": "^7.10.1",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
-    "prisma": "8.0.0-rc.36",
+    "prisma": "^7.10.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
