@@ -7,7 +7,7 @@
     "dev": "pnpm -F ./apps/*/ dev",
     "dev:frontend": "pnpm -F ./apps/frontend/ dev",
     "dev:backend": "pnpm -F ./apps/backend/ dev",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "docker compose run --rm loadtest run scripts/main.ts"
   },
   "keywords": [],
   "author": "",
