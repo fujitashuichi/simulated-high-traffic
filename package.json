@@ -7,6 +7,8 @@
     "dev": "pnpm -F ./apps/*/ dev",
     "dev:frontend": "pnpm -F ./apps/frontend/ dev",
     "dev:backend": "pnpm -F ./apps/backend/ dev",
+    "dev:db": "docker compose -f compose.dev.yaml up",
+    "migrate:dev": "pnpm -F ./apps/backend migrate:dev",
     "test": "docker compose -f compose.test.yaml run --rm loadtest"
   },
   "keywords": [],

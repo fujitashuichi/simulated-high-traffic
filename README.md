@@ -59,7 +59,6 @@ pnpm-workspaceが使いやすいので使います。
 │   └── backend/    # Express
 ├── packages/
 │   └── shared/     # 必要なければ作らない
-├── db/
 ├── load-tests/
 └── compose.yaml
 ```

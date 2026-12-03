@@ -1,6 +1,9 @@
+import path from "node:path";
 import { defineConfig } from "prisma/config";
 
-process.loadEnvFile('../../.env');
+const envFile = path.resolve(import.meta.dirname, "../../../.env");
+process.loadEnvFile(envFile);
+
 const DATABASE_URL = process.env.DATABASE_URL;
 
 if (!DATABASE_URL) {
