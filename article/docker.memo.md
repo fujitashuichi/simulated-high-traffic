@@ -57,6 +57,8 @@ services:
       POSTGRES_DB: test_db
       POSTGRES_USER: test_user
       POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+    ports:
+      - 5432:5432
     volumes:
       - db-data:/var/lib/postgresql
     restart: unless-stopped
@@ -69,6 +71,14 @@ services:
 
 volumes:
   db-data:
+```
+
+`package.json`の方でスクリプトを作っておきます。
+
+```json
+"scripts": {
+  "dev:db": "docker compose -f compose.dev.yaml up",
+}
 ```
 
 ## compose.yaml

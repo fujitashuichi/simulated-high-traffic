@@ -4,15 +4,15 @@ import { defineConfig } from "prisma/config";
 const envFile = path.resolve(import.meta.dirname, "../../../.env");
 process.loadEnvFile(envFile);
 
-const DATABASE_URL = process.env.DATABASE_URL;
+const DB_URL = process.env.DB_URL;
 
-if (!DATABASE_URL) {
-  throw new Error("DATABASE_URL not fount.");
+if (!DB_URL) {
+  throw new Error("DB_URL not fount.");
 }
 
 export default defineConfig({
   datasource: {
-    url: DATABASE_URL,
+    url: DB_URL,
   },
   schema: "./schema.prisma"
 });
