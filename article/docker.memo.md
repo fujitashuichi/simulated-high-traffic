@@ -47,23 +47,12 @@ export function runSample() {
 
 `postgres:19`イメージを使用します。
 
-```sh
-# runコマンド
-docker run --name some-postgres -e POSTGRES_PASSWORD=mysecretpassword -d postgres
-```
-
-### prismaの設定
-
-```sh
-pnpm prisma7 init --datasource-provider postgresql
-```
-
-## compose.yaml
-
 ```yaml
+# compose.dev.yaml
+name: dev
 services:
   db:
-    image: postgres:latest
+    image: postgres:19
     environment:
       POSTGRES_DB: test_db
       POSTGRES_USER: test_user
@@ -72,21 +61,34 @@ services:
       - db-data:/var/lib/postgresql
     restart: unless-stopped
 
+  adminer:
+    image: adminer
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+
+volumes:
+  db-data:
+```
+
+## compose.yaml
+
+```yaml
+# compose.test.yaml
+name: test
+services:
   loadtest:
     image: grafana/k6:latest
     volumes:
       - ./apps/load-tests/src:/home/k6/scripts
     environment:
       - K6_PROMETHEUS_RW_SERVER_URL=http://prometheus:9090/api/v1/write
-
-volumes:
-  db-data:
 ```
 
 ## テストコードを動かす
 
 ```sh
-> docker compose run --rm loadtest run scripts/sample.ts       
+> docker compose -f compose.test.yaml run --rm loadtest
 [+] run 1/1
  ✔ Container simulated-high-traffic-loadtest-run-55b2b8a4098a Created                                                              0.1s
 
@@ -168,7 +170,7 @@ export function runSample_2() {
 
 ```json
 "scripts": {
-  "test": "docker compose run --rm loadtest run scripts/main.ts"
+  "test": "docker compose -f compose.test.yaml run --rm loadtest"
 }
 ```
 

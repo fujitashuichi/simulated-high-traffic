@@ -17,9 +17,10 @@ pnpm approve-builds # esbuildでビルド
 pnpm tsc --init
 ```
 
+prismaは、安定感のあるv7にします。
+
 ```sh
-pnpm install -D prisma
-pnpm install -D @prisma/prisma7@7
+pnpm install -D prisma@7 @prisma/prisma7@7
 ```
 
 DBスキーマはAIに投げ、後から手を入れていきます。

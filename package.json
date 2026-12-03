@@ -7,7 +7,7 @@
     "dev": "pnpm -F ./apps/*/ dev",
     "dev:frontend": "pnpm -F ./apps/frontend/ dev",
     "dev:backend": "pnpm -F ./apps/backend/ dev",
-    "test": "docker compose run --rm loadtest run scripts/main.ts"
+    "test": "docker compose -f compose.test.yaml run --rm loadtest"
   },
   "keywords": [],
   "author": "",
@@ -20,5 +20,8 @@
     }
   },
   "packageManager": "pnpm@12.25.1",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
 }
