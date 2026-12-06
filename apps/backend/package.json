@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "imports": {
+    "#*": "./src/*"
+  },
   "scripts": {
     "dev": "pnpm tsx watch ./src/index.ts",
     "migrate:dev": "pnpm prisma migrate dev --config=prisma/prisma.config.ts",
@@ -22,7 +25,11 @@
   "packageManager": "pnpm@12.25.1",
   "type": "module",
   "dependencies": {
-    "express": "^5.3.0"
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "express": "^5.3.0",
+    "zod": "^4.6.7",
+    "zod-prisma-types": "^3.3.11"
   },
   "devDependencies": {
     "@prisma/prisma7": "^7.10.1",

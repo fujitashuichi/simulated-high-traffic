@@ -1,6 +1,16 @@
 // ※ Before（ボトルネック再現）用にあえてインデックスや一意制約を絞った状態から始め、
 //    対策フェーズで @@index / @@unique を追加して比較する想定です。
 
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+}
+
+generator zod {
+  provider = "zod-prisma-types"
+  output = "../src/generated/zod"
+}
+
 datasource db {
   provider = "postgresql"
 }
